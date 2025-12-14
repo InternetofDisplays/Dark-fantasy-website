@@ -25,8 +25,8 @@ def scan_lore_files():
             lore_config[category] = []
             continue
 
-        # Find all .md files in this category
-        md_files = sorted([f.name for f in category_path.glob('*.md')])
+        # Find all .md files in this category (exclude README.md)
+        md_files = sorted([f.name for f in category_path.glob('*.md') if f.name.upper() != 'README.MD'])
 
         if md_files:
             lore_config[category] = md_files
