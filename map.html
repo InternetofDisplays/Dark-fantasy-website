@@ -148,6 +148,11 @@
                             <span><strong>Climate:</strong> Toxic, Corrupted</span>
                             <span><strong>Population:</strong> None (Only Monsters)</span>
                         </div>
+                        <div class="region-lore-button">
+                            <a href="lore.html#blighted" class="region-lore-link" data-region-id="blighted">
+                                📜 View Full Lore
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Aurelius Ruins -->
@@ -164,6 +169,11 @@
                         <div class="region-stats">
                             <span><strong>Climate:</strong> Temperate, Overcast</span>
                             <span><strong>Population:</strong> ~500 (Explorers & Scavengers)</span>
+                        </div>
+                        <div class="region-lore-button">
+                            <a href="lore.html#aurelius" class="region-lore-link" data-region-id="aurelius">
+                                📜 View Full Lore
+                            </a>
                         </div>
                     </div>
 
@@ -182,6 +192,11 @@
                             <span><strong>Climate:</strong> Humid, Dense Canopy</span>
                             <span><strong>Population:</strong> ~2,000 (Druids & Rangers)</span>
                         </div>
+                        <div class="region-lore-button">
+                            <a href="lore.html#thornhaven" class="region-lore-link" data-region-id="thornhaven">
+                                📜 View Full Lore
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Crystalline Spires -->
@@ -198,6 +213,11 @@
                         <div class="region-stats">
                             <span><strong>Climate:</strong> Magically Unstable</span>
                             <span><strong>Population:</strong> ~200 (Rogue Mages)</span>
+                        </div>
+                        <div class="region-lore-button">
+                            <a href="lore.html#spires" class="region-lore-link" data-region-id="spires">
+                                📜 View Full Lore
+                            </a>
                         </div>
                     </div>
 
@@ -216,6 +236,11 @@
                             <span><strong>Climate:</strong> Eternal Twilight</span>
                             <span><strong>Population:</strong> ~3,000 (Mystics & Seers)</span>
                         </div>
+                        <div class="region-lore-button">
+                            <a href="lore.html#noctis" class="region-lore-link" data-region-id="noctis">
+                                📜 View Full Lore
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Shadowmere -->
@@ -232,6 +257,11 @@
                         <div class="region-stats">
                             <span><strong>Climate:</strong> Dark, Cold</span>
                             <span><strong>Population:</strong> ~5,000 (Dark Sorcerers)</span>
+                        </div>
+                        <div class="region-lore-button">
+                            <a href="lore.html#shadowmere" class="region-lore-link" data-region-id="shadowmere">
+                                📜 View Full Lore
+                            </a>
                         </div>
                     </div>
 
@@ -250,6 +280,11 @@
                             <span><strong>Climate:</strong> Industrial, Protected</span>
                             <span><strong>Population:</strong> ~25,000 (Mixed Refugees)</span>
                         </div>
+                        <div class="region-lore-button">
+                            <a href="lore.html#iron" class="region-lore-link" data-region-id="iron">
+                                📜 View Full Lore
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Whispering Coast -->
@@ -266,6 +301,11 @@
                         <div class="region-stats">
                             <span><strong>Climate:</strong> Coastal, Foggy</span>
                             <span><strong>Population:</strong> ~1,500 (Fishermen & Traders)</span>
+                        </div>
+                        <div class="region-lore-button">
+                            <a href="lore.html#coast" class="region-lore-link" data-region-id="coast">
+                                📜 View Full Lore
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -291,7 +331,7 @@
     </footer>
 
     <script>
-        // Interactive region highlighting
+        // Interactive region highlighting and navigation
         document.querySelectorAll('.region').forEach(region => {
             region.addEventListener('mouseenter', function() {
                 this.style.opacity = '1';
@@ -301,14 +341,17 @@
             });
             region.addEventListener('click', function() {
                 const regionName = this.getAttribute('data-region');
-                const regionCard = document.getElementById(regionName);
-                if (regionCard) {
-                    regionCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    regionCard.style.transform = 'scale(1.02)';
-                    setTimeout(() => {
-                        regionCard.style.transform = 'scale(1)';
-                    }, 300);
-                }
+                // Navigate to lore page with hash
+                window.location.href = `lore.html#${regionName}`;
+            });
+        });
+
+        // Also add click handlers to region cards for "View Full Lore"
+        document.querySelectorAll('.region-lore-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const regionId = this.getAttribute('data-region-id');
+                window.location.href = `lore.html#${regionId}`;
             });
         });
     </script>

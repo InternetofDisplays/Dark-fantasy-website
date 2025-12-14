@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 # Define the lore categories
-CATEGORIES = ['history', 'people', 'nations', 'towns', 'religions', 'factions', 'magic']
+CATEGORIES = ['history', 'people', 'nations', 'towns', 'religions', 'factions', 'magic', 'regions']
 
 def scan_lore_files():
     """Scan all lore folders and collect markdown files."""
@@ -120,6 +120,11 @@ const categoryConfig = {
         title: 'The Arcane Arts',
         icon: '🔮',
         description: 'The mysterious forces and schools of magic that permeate reality'
+    },
+    regions: {
+        title: 'Lands & Territories',
+        icon: '🗺️',
+        description: 'The diverse regions, territories, and geographical areas of the realm'
     }
 };
 

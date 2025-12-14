@@ -92,14 +92,17 @@ async function loadLoreFile(category, filename) {
 
 // Create HTML for a lore entry
 function createLoreEntryHTML(loreData) {
-    const { metadata, content } = loreData;
+    const { metadata, content, filename } = loreData;
 
     const icon = metadata.icon || '📖';
     const title = metadata.title || 'Untitled';
     const subtitle = metadata.era || metadata.role || metadata.status || metadata.alignment || '';
 
+    // Generate ID from region_id or filename
+    const entryId = metadata.region_id || filename.replace('.md', '').replace(/[^a-z0-9-]/gi, '-').toLowerCase();
+
     return `
-        <div class="lore-entry">
+        <div class="lore-entry" id="${entryId}">
             <div class="lore-header">
                 <span class="lore-icon">${icon}</span>
                 <h3>${title}</h3>
@@ -181,6 +184,22 @@ async function loadAllLore() {
         }
 
         loreContainer.innerHTML = html;
+
+        // Handle URL hash navigation (e.g., lore.html#ironhearth)
+        if (window.location.hash) {
+            const targetId = window.location.hash.substring(1); // Remove the #
+            setTimeout(() => {
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    // Add highlight effect
+                    targetElement.classList.add('lore-highlight');
+                    setTimeout(() => {
+                        targetElement.classList.remove('lore-highlight');
+                    }, 2000);
+                }
+            }, 100); // Small delay to ensure DOM is ready
+        }
 
     } catch (error) {
         console.error('Error loading lore:', error);

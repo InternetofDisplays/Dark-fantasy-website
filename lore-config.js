@@ -25,6 +25,16 @@ const loreConfig = {
     ],
     "magic": [
         "shadow-magic.md"
+    ],
+    "regions": [
+        "blighted-wastelands.md",
+        "aurelius-ruins.md",
+        "thornhaven-forest.md",
+        "crystalline-spires.md",
+        "noctis-veil.md",
+        "shadowmere.md",
+        "iron-bastions.md",
+        "whispering-coast.md"
     ]
 };
 
@@ -64,6 +74,11 @@ const categoryConfig = {
         title: 'The Arcane Arts',
         icon: '🔮',
         description: 'The mysterious forces and schools of magic that permeate reality'
+    },
+    regions: {
+        title: 'Lands & Territories',
+        icon: '🗺️',
+        description: 'The diverse regions, territories, and geographical areas of the realm'
     }
 };
 

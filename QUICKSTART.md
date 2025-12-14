@@ -75,6 +75,7 @@ No editing configs, no touching HTML. Just:
 | `lore/religions/` | Churches, cults, beliefs |
 | `lore/factions/` | Orders, guilds, organizations |
 | `lore/magic/` | Spells, magic schools, artifacts |
+| `lore/regions/` | Geographic areas, territories (linked from map!) |
 
 ## Markdown Cheat Sheet
 
