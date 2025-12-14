@@ -32,6 +32,48 @@ Dark-fantasy-website/
 
 ## 🚀 Quick Start
 
+### 🌐 Running Locally (Important!)
+
+You **cannot** open the HTML files directly from your file system due to browser CORS restrictions. You need to run a local web server:
+
+**Option 1: Use the provided script (Easiest)**
+
+Linux/Mac:
+```bash
+./start-server.sh
+```
+
+Windows:
+```
+start-server.bat
+```
+
+Then open http://localhost:8000 in your browser.
+
+**Option 2: Manual Python server**
+
+```bash
+# Python 3
+python3 -m http.server 8000
+
+# Python 2
+python -m SimpleHTTPServer 8000
+```
+
+**Option 3: Using Node.js**
+
+```bash
+npx http-server -p 8000
+```
+
+**Option 4: VS Code Live Server**
+
+Install the "Live Server" extension and click "Go Live" in the bottom right.
+
+---
+
+### ⚙️ Configuration
+
 1. **Update Discord Link**
    - Open `index.html`
    - Find line 75 and replace `#` with your Discord invite URL
@@ -39,7 +81,7 @@ Dark-fantasy-website/
 2. **Add Lore Content**
    - See [LORE-GUIDE.md](LORE-GUIDE.md) for complete instructions
    - Create `.md` files in `lore/` subfolders
-   - Add filenames to `lore-loader.js`
+   - Run `python3 generate-lore-config.py` to update
 
 3. **Customize**
    - Edit colors in `styles.css` (see CSS variables at top)
