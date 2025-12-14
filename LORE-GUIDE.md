@@ -6,8 +6,10 @@ Welcome to your Dark Fantasy Website! This guide will show you how to easily add
 
 **To add new lore:**
 1. Create a new `.md` file in the appropriate `lore/` subfolder
-2. Add the file name to `lore-loader.js` configuration
+2. Run `python3 generate-lore-config.py` to auto-detect all files
 3. Refresh your website - that's it!
+
+**The lore page automatically shows ALL markdown files in your lore folders!**
 
 ## 📁 Folder Structure
 
@@ -76,23 +78,15 @@ Regular paragraphs of text go here.
 ### Smaller headers for subsections
 ```
 
-### Step 4: Register Your File
+### Step 4: Generate Config
 
-Open `lore-loader.js` and add your filename to the appropriate category:
+Run the auto-discovery script to detect all your lore files:
 
-```javascript
-const loreConfig = {
-    history: [
-        'age-of-creation.md',
-        'the-sundering.md',
-        'your-new-file.md'  // Add here!
-    ],
-    people: [
-        'malachar.md'
-    ],
-    // ... other categories
-};
+```bash
+python3 generate-lore-config.py
 ```
+
+This scans all your lore folders and automatically updates the configuration!
 
 ### Step 5: Refresh and View!
 
@@ -267,32 +261,28 @@ Yet their message resonates with those tired of endless war between light and sh
 Want a new category like `artifacts` or `creatures`?
 
 1. Create the folder: `mkdir lore/artifacts`
-2. Add to `loreConfig` in `lore-loader.js`:
-```javascript
-const loreConfig = {
-    // ... existing categories
-    artifacts: [
-        'sword-of-dawn.md'
-    ]
-};
+2. Edit `generate-lore-config.py` and add to the `CATEGORIES` list:
+```python
+CATEGORIES = ['history', 'people', 'nations', 'towns', 'religions', 'factions', 'magic', 'artifacts']
 ```
 
-3. Add display config in `categoryConfig`:
-```javascript
-const categoryConfig = {
-    // ... existing categories
-    artifacts: {
-        title: 'Legendary Artifacts',
-        icon: '⚔️',
-        description: 'Objects of power that shaped history'
-    }
-};
+3. Add display config in the script's category definitions:
+```python
+# Inside generate_config_file function
+'artifacts': {
+    'title': 'Legendary Artifacts',
+    'icon': '⚔️',
+    'description': 'Objects of power that shaped history'
+}
 ```
+
+4. Run `python3 generate-lore-config.py` to update
 
 ## 🐛 Troubleshooting
 
 **Lore not showing up?**
-- Check that the filename is added to `lore-loader.js`
+- Did you run `python3 generate-lore-config.py` after creating the file?
+- Check that `lore-config.js` was updated
 - Verify the file is in the correct folder
 - Make sure the frontmatter is properly formatted (starts and ends with `---`)
 

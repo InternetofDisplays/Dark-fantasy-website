@@ -1,70 +1,9 @@
 // Lore Loader - Dynamically loads markdown lore files
-// Add new lore by simply creating a new .md file in the appropriate lore/ subfolder!
+// Add new lore by simply creating a new .md file in the appropriate lore/ subfolder
+// then run: python3 generate-lore-config.py
 
-// Configuration: Define which lore files to load
-const loreConfig = {
-    history: [
-        'age-of-creation.md',
-        'the-sundering.md'
-    ],
-    people: [
-        'malachar.md'
-    ],
-    nations: [
-        'aurelius.md'
-    ],
-    towns: [
-        'ironhearth.md'
-    ],
-    religions: [
-        'church-of-luminos.md'
-    ],
-    factions: [
-        'the-lightbearers.md'
-    ],
-    magic: [
-        'shadow-magic.md'
-    ]
-};
-
-// Category display configuration
-const categoryConfig = {
-    history: {
-        title: 'Chronicles of Time',
-        icon: '📜',
-        description: 'The great ages and pivotal events that shaped our world'
-    },
-    people: {
-        title: 'Legendary Figures',
-        icon: '👤',
-        description: 'Heroes, villains, and those who changed the course of history'
-    },
-    nations: {
-        title: 'Kingdoms & Nations',
-        icon: '👑',
-        description: 'The great powers that once ruled and those that still endure'
-    },
-    towns: {
-        title: 'Cities & Settlements',
-        icon: '🏰',
-        description: 'The bastions of civilization in a world of darkness'
-    },
-    religions: {
-        title: 'Faiths & Beliefs',
-        icon: '⛪',
-        description: 'The gods, churches, and spiritual forces that guide the faithful'
-    },
-    factions: {
-        title: 'Orders & Organizations',
-        icon: '⚔️',
-        description: 'Groups united by common purpose in these dark times'
-    },
-    magic: {
-        title: 'The Arcane Arts',
-        icon: '🔮',
-        description: 'The mysterious forces and schools of magic that permeate reality'
-    }
-};
+// Configuration is loaded from lore-config.js (auto-generated)
+// loreConfig and categoryConfig are defined in that file
 
 // Parse frontmatter from markdown
 function parseFrontmatter(content) {

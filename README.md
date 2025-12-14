@@ -60,13 +60,13 @@ order: 1
 
 Your character's story here...
 ```
-3. Register in `lore-loader.js`:
-```javascript
-people: [
-    'malachar.md',
-    'your-character.md'  // Add this line
-]
+3. Run the generator:
+```bash
+python3 generate-lore-config.py
 ```
+4. Refresh your browser!
+
+**The system automatically discovers all markdown files in your lore folders!**
 
 **For detailed instructions, see [LORE-GUIDE.md](LORE-GUIDE.md)**
 
