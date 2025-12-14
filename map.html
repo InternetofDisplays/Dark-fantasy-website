@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Map - Shadows of the Forgotten Realm</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dark-overlay"></div>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>⚔ Shadows of the Forgotten Realm ⚔</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="lore.html">Lore & History</a></li>
+                <li><a href="map.html" class="active">World Map</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="map-page">
+        <section class="page-header">
+            <div class="container">
+                <h2 class="title-glow">Atlas of the Forgotten Realm</h2>
+                <p class="subtitle">Explore the lands shrouded in shadow and mystery</p>
+            </div>
+        </section>
+
+        <section class="map-container-section">
+            <div class="container">
+                <div class="map-info">
+                    <p class="map-description">
+                        Hover over or click on each region to learn about the lands that remain in our
+                        broken world. Many territories have been lost to the Blight, while others struggle
+                        to survive in the darkness.
+                    </p>
+                </div>
+
+                <div class="world-map">
+                    <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Map Background -->
+                        <rect width="800" height="600" fill="#0a0a0a"/>
+
+                        <!-- Decorative borders -->
+                        <rect x="10" y="10" width="780" height="580" fill="none" stroke="#8b7355" stroke-width="2"/>
+                        <rect x="15" y="15" width="770" height="570" fill="none" stroke="#8b7355" stroke-width="1"/>
+
+                        <!-- The Blighted Wastelands (North) -->
+                        <g class="region" data-region="blighted">
+                            <path d="M 50,50 L 750,50 L 700,200 L 100,200 Z"
+                                  fill="#1a0a1a" stroke="#4a0a0a" stroke-width="2" opacity="0.8"/>
+                            <text x="400" y="120" class="region-label">The Blighted Wastelands</text>
+                            <text x="400" y="145" class="region-type">❌ Corrupted Territory</text>
+                        </g>
+
+                        <!-- Aurelius Ruins (Northwest) -->
+                        <g class="region" data-region="aurelius">
+                            <polygon points="100,200 300,200 280,350 80,330"
+                                     fill="#2a2a0a" stroke="#8b7355" stroke-width="2" opacity="0.8"/>
+                            <text x="190" y="270" class="region-label">Aurelius Ruins</text>
+                            <text x="190" y="290" class="region-type">🏛️ Ancient City</text>
+                        </g>
+
+                        <!-- Thornhaven Forest (West) -->
+                        <g class="region" data-region="thornhaven">
+                            <polygon points="80,330 280,350 250,500 60,480"
+                                     fill="#0a1a0a" stroke="#2d5016" stroke-width="2" opacity="0.8"/>
+                            <text x="170" y="420" class="region-label">Thornhaven Forest</text>
+                            <text x="170" y="440" class="region-type">🌲 Wild Lands</text>
+                        </g>
+
+                        <!-- The Crystalline Spires (North-Central) -->
+                        <g class="region" data-region="spires">
+                            <polygon points="300,200 500,200 480,300 320,300"
+                                     fill="#0a0a2a" stroke="#4a4a8b" stroke-width="2" opacity="0.8"/>
+                            <text x="400" y="245" class="region-label">Crystalline Spires</text>
+                            <text x="400" y="265" class="region-type">🔮 Ruined Academy</text>
+                        </g>
+
+                        <!-- Noctis Veil (Central) -->
+                        <g class="region" data-region="noctis">
+                            <polygon points="320,300 480,300 500,420 300,420"
+                                     fill="#1a1a2a" stroke="#6a5a8b" stroke-width="2" opacity="0.8"/>
+                            <text x="400" y="360" class="region-label">Noctis Veil</text>
+                            <text x="400" y="380" class="region-type">🌙 Twilight Realm</text>
+                        </g>
+
+                        <!-- Shadowmere (East) -->
+                        <g class="region" data-region="shadowmere">
+                            <polygon points="500,200 700,200 720,450 500,420"
+                                     fill="#0a0a0a" stroke="#2a0a2a" stroke-width="2" opacity="0.8"/>
+                            <text x="600" y="310" class="region-label">Shadowmere</text>
+                            <text x="600" y="330" class="region-type">💀 Dark Kingdom</text>
+                        </g>
+
+                        <!-- The Iron Bastions (Southwest) -->
+                        <g class="region" data-region="iron">
+                            <polygon points="60,480 250,500 220,550 50,540"
+                                     fill="#1a1a1a" stroke="#4a4a4a" stroke-width="2" opacity="0.8"/>
+                            <text x="155" y="520" class="region-label">Iron Bastions</text>
+                            <text x="155" y="540" class="region-type">⚙️ Survivor Stronghold</text>
+                        </g>
+
+                        <!-- The Whispering Coast (South) -->
+                        <g class="region" data-region="coast">
+                            <polygon points="220,550 720,450 740,550 240,560"
+                                     fill="#0a1a1a" stroke="#2a4a5a" stroke-width="2" opacity="0.8"/>
+                            <text x="480" y="520" class="region-label">The Whispering Coast</text>
+                            <text x="480" y="540" class="region-type">🌊 Mysterious Shores</text>
+                        </g>
+
+                        <!-- Map Legend -->
+                        <g class="legend">
+                            <rect x="620" y="20" width="160" height="150" fill="#000000" stroke="#8b7355" stroke-width="1" opacity="0.9"/>
+                            <text x="700" y="45" class="legend-title">Legend</text>
+                            <text x="635" y="70" class="legend-item">🏛️ Ruins</text>
+                            <text x="635" y="90" class="legend-item">🌲 Wilds</text>
+                            <text x="635" y="110" class="legend-item">💀 Dark Lands</text>
+                            <text x="635" y="130" class="legend-item">⚙️ Settlements</text>
+                            <text x="635" y="150" class="legend-item">❌ Blighted</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="regions-detail">
+            <div class="container">
+                <h3 class="section-title">Regions of the Realm</h3>
+
+                <div class="regions-grid">
+                    <!-- Blighted Wastelands -->
+                    <div class="region-card" id="blighted">
+                        <div class="region-card-header">
+                            <h4>❌ The Blighted Wastelands</h4>
+                            <span class="danger-level high">Extreme Danger</span>
+                        </div>
+                        <p>
+                            Once fertile plains, now a desolate expanse of twisted earth and toxic fog. The epicenter
+                            of the Sundering, this land is utterly consumed by shadow. Shadowborn creatures roam freely
+                            here, and it's said that the rift itself still bleeds darkness into the world.
+                        </p>
+                        <div class="region-stats">
+                            <span><strong>Climate:</strong> Toxic, Corrupted</span>
+                            <span><strong>Population:</strong> None (Only Monsters)</span>
+                        </div>
+                    </div>
+
+                    <!-- Aurelius Ruins -->
+                    <div class="region-card" id="aurelius">
+                        <div class="region-card-header">
+                            <h4>🏛️ The Aurelius Ruins</h4>
+                            <span class="danger-level high">High Danger</span>
+                        </div>
+                        <p>
+                            The shattered remains of the Golden Kingdom. Its once-magnificent towers now stand as
+                            hollow monuments. Treasure hunters and Lorekeepers brave the dangers within, seeking
+                            artifacts of the old world. Undead guardians and shadow wraiths protect long-forgotten vaults.
+                        </p>
+                        <div class="region-stats">
+                            <span><strong>Climate:</strong> Temperate, Overcast</span>
+                            <span><strong>Population:</strong> ~500 (Explorers & Scavengers)</span>
+                        </div>
+                    </div>
+
+                    <!-- Thornhaven Forest -->
+                    <div class="region-card" id="thornhaven">
+                        <div class="region-card-header">
+                            <h4>🌲 Thornhaven Forest</h4>
+                            <span class="danger-level medium">Moderate Danger</span>
+                        </div>
+                        <p>
+                            An ancient woodland where nature has grown wild and defensive. The Verdant Watch makes
+                            their home here, using druidic magic to keep the Blight at bay. The trees themselves
+                            are sentient and hostile to outsiders, but those who earn their trust find sanctuary.
+                        </p>
+                        <div class="region-stats">
+                            <span><strong>Climate:</strong> Humid, Dense Canopy</span>
+                            <span><strong>Population:</strong> ~2,000 (Druids & Rangers)</span>
+                        </div>
+                    </div>
+
+                    <!-- Crystalline Spires -->
+                    <div class="region-card" id="spires">
+                        <div class="region-card-header">
+                            <h4>🔮 The Crystalline Spires</h4>
+                            <span class="danger-level high">High Danger</span>
+                        </div>
+                        <p>
+                            The greatest academy of magic ever built, now a shattered maze of broken towers and
+                            wild magic. Arcane anomalies warp reality itself within these walls. The few brave
+                            mages who venture here seek lost spellbooks and forbidden knowledge.
+                        </p>
+                        <div class="region-stats">
+                            <span><strong>Climate:</strong> Magically Unstable</span>
+                            <span><strong>Population:</strong> ~200 (Rogue Mages)</span>
+                        </div>
+                    </div>
+
+                    <!-- Noctis Veil -->
+                    <div class="region-card" id="noctis">
+                        <div class="region-card-header">
+                            <h4>🌙 Noctis Veil</h4>
+                            <span class="danger-level medium">Moderate Danger</span>
+                        </div>
+                        <p>
+                            Perpetually shrouded in twilight, this realm exists between light and shadow. The Circle
+                            of Whispers dwells here, reading prophecies in the stars and communing with spirits.
+                            Time flows strangely in Noctis Veil, and visitors often emerge days before or after they entered.
+                        </p>
+                        <div class="region-stats">
+                            <span><strong>Climate:</strong> Eternal Twilight</span>
+                            <span><strong>Population:</strong> ~3,000 (Mystics & Seers)</span>
+                        </div>
+                    </div>
+
+                    <!-- Shadowmere -->
+                    <div class="region-card" id="shadowmere">
+                        <div class="region-card-header">
+                            <h4>💀 Shadowmere</h4>
+                            <span class="danger-level high">Extreme Danger</span>
+                        </div>
+                        <p>
+                            The Dark Kingdom that embraced shadow magic before the Sundering. Now ruled by the Obsidian
+                            Covenant, they've learned to control the darkness rather than fight it. Outsiders are rarely
+                            welcome, and those who enter often never leave—at least not as the same person.
+                        </p>
+                        <div class="region-stats">
+                            <span><strong>Climate:</strong> Dark, Cold</span>
+                            <span><strong>Population:</strong> ~5,000 (Dark Sorcerers)</span>
+                        </div>
+                    </div>
+
+                    <!-- Iron Bastions -->
+                    <div class="region-card" id="iron">
+                        <div class="region-card-header">
+                            <h4>⚙️ The Iron Bastions</h4>
+                            <span class="danger-level low">Relative Safety</span>
+                        </div>
+                        <p>
+                            Fortified cities built by the Iron Assembly, where technology and magic merge to create
+                            powerful defenses. The largest bastion, Ironhearth, houses over 20,000 souls behind walls
+                            of enchanted steel. It's the closest thing to civilization that remains.
+                        </p>
+                        <div class="region-stats">
+                            <span><strong>Climate:</strong> Industrial, Protected</span>
+                            <span><strong>Population:</strong> ~25,000 (Mixed Refugees)</span>
+                        </div>
+                    </div>
+
+                    <!-- Whispering Coast -->
+                    <div class="region-card" id="coast">
+                        <div class="region-card-header">
+                            <h4>🌊 The Whispering Coast</h4>
+                            <span class="danger-level medium">Moderate Danger</span>
+                        </div>
+                        <p>
+                            Mysterious shores where the sea meets shadow. Sailors report hearing voices in the waves
+                            and seeing lights beneath the surface. Some say the ocean holds secrets from before the
+                            Sundering, while others believe it's a gateway to realms beyond our own.
+                        </p>
+                        <div class="region-stats">
+                            <span><strong>Climate:</strong> Coastal, Foggy</span>
+                            <span><strong>Population:</strong> ~1,500 (Fishermen & Traders)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="map-footer">
+            <div class="container">
+                <p class="footer-text">
+                    The world is vast and full of secrets. Which region calls to you? Join our Discord
+                    to create your character and begin your adventure in the Forgotten Realm.
+                </p>
+                <a href="index.html" class="cta-button">Join the Adventure</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Shadows of the Forgotten Realm. All rights reserved.</p>
+            <p class="footer-tagline">Where darkness meets destiny...</p>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive region highlighting
+        document.querySelectorAll('.region').forEach(region => {
+            region.addEventListener('mouseenter', function() {
+                this.style.opacity = '1';
+            });
+            region.addEventListener('mouseleave', function() {
+                this.style.opacity = '0.8';
+            });
+            region.addEventListener('click', function() {
+                const regionName = this.getAttribute('data-region');
+                const regionCard = document.getElementById(regionName);
+                if (regionCard) {
+                    regionCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    regionCard.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        regionCard.style.transform = 'scale(1)';
+                    }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

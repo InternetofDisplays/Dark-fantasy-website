@@ -1,0 +1,818 @@
+/* Dark Fantasy Website Styles */
+
+/* Import Gothic/Medieval font */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:wght@400;600;700&family=MedievalSharp&display=swap');
+
+/* CSS Variables */
+:root {
+    --primary-bg: #0a0a0a;
+    --secondary-bg: #1a1a1a;
+    --card-bg: #0f0f0f;
+    --accent-gold: #8b7355;
+    --accent-red: #8b0000;
+    --accent-purple: #4a0e4e;
+    --text-primary: #d4d4d4;
+    --text-secondary: #a0a0a0;
+    --text-gold: #ffd700;
+    --border-color: #2a2a2a;
+    --shadow-glow: rgba(139, 115, 85, 0.3);
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Crimson Text', serif;
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(75, 0, 130, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 0, 0, 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.dark-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.03) 2px,
+            rgba(0, 0, 0, 0.03) 4px
+        );
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Header and Navigation */
+header {
+    background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+    border-bottom: 2px solid var(--accent-gold);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo h1 {
+    font-family: 'MedievalSharp', cursive;
+    font-size: 1.8rem;
+    color: var(--text-gold);
+    text-shadow: 2px 2px 10px var(--shadow-glow);
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--accent-gold);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 80%;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-gold);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Typography */
+h2, h3, h4, h5 {
+    font-family: 'Cinzel', serif;
+    color: var(--text-gold);
+}
+
+.title-glow {
+    font-size: 3rem;
+    text-align: center;
+    margin: 2rem 0;
+    text-shadow: 0 0 20px var(--shadow-glow);
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+/* Hero Section */
+.hero {
+    padding: 4rem 0;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(26, 26, 26, 0.5) 0%, transparent 100%);
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Discord Section */
+.discord-section {
+    padding: 3rem 0;
+}
+
+.discord-card {
+    background: var(--card-bg);
+    border: 2px solid var(--accent-gold);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(139, 115, 85, 0.2);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-red));
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.card-header h3 {
+    font-size: 2rem;
+    color: #ffffff;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.card-content {
+    padding: 2rem;
+}
+
+.discord-description {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-secondary);
+}
+
+.discord-info {
+    margin: 2rem 0;
+}
+
+.discord-info h4 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--accent-gold);
+}
+
+.access-steps {
+    list-style: none;
+    counter-reset: step-counter;
+}
+
+.access-steps li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: var(--secondary-bg);
+    border-left: 3px solid var(--accent-gold);
+    border-radius: 5px;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    background: var(--accent-gold);
+    color: var(--primary-bg);
+    border-radius: 50%;
+    font-weight: bold;
+    font-family: 'Cinzel', serif;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.step-content {
+    flex: 1;
+}
+
+/* Discord Button */
+.discord-button-container {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.discord-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #5865F2, #7289DA);
+    color: white;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-radius: 10px;
+    border: 2px solid var(--accent-gold);
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(88, 101, 242, 0.4);
+}
+
+.discord-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(88, 101, 242, 0.6);
+}
+
+.button-icon {
+    font-size: 1.5rem;
+}
+
+.discord-note {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* Community Features */
+.community-features {
+    margin-top: 3rem;
+}
+
+.community-features h4 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: var(--accent-gold);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.feature {
+    background: var(--secondary-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.feature:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px var(--shadow-glow);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.feature h5 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-gold);
+}
+
+.feature p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* About Section */
+.about-section {
+    padding: 4rem 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(26, 26, 26, 0.5) 50%, transparent 100%);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-gold);
+}
+
+.about-text {
+    font-size: 1.2rem;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.cta-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-red));
+    color: white;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 2px solid var(--accent-gold);
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--shadow-glow);
+}
+
+/* Lore Page Styles */
+.lore-page,
+.map-page {
+    padding-bottom: 3rem;
+}
+
+.page-header {
+    padding: 3rem 0;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(26, 26, 26, 0.5) 0%, transparent 100%);
+}
+
+.lore-content {
+    padding: 2rem 0;
+}
+
+.lore-entry {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent-gold);
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.lore-entry:hover {
+    border-left-width: 8px;
+    box-shadow: 0 5px 20px var(--shadow-glow);
+}
+
+.lore-header {
+    background: var(--secondary-bg);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.lore-icon {
+    font-size: 2rem;
+}
+
+.lore-header h3 {
+    flex: 1;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.lore-date {
+    color: var(--text-secondary);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.lore-body {
+    padding: 2rem;
+}
+
+.lore-body p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.lore-quote {
+    background: var(--secondary-bg);
+    border-left: 4px solid var(--accent-gold);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+.lore-quote cite {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--accent-gold);
+}
+
+.kingdom-list {
+    list-style: none;
+    margin: 1rem 0;
+}
+
+.kingdom-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.kingdom-list li:last-child {
+    border-bottom: none;
+}
+
+.lore-emphasis {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--text-gold);
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--secondary-bg);
+    border-radius: 8px;
+    margin-top: 1.5rem;
+}
+
+/* Factions Grid */
+.factions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.faction-card {
+    background: var(--secondary-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.faction-card:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px var(--shadow-glow);
+}
+
+.faction-card h4 {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-gold);
+}
+
+/* Magic Types */
+.magic-types {
+    margin-top: 1.5rem;
+}
+
+.magic-type {
+    background: var(--secondary-bg);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-purple);
+}
+
+.magic-type h5 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-gold);
+}
+
+/* Lore Footer */
+.lore-footer,
+.map-footer {
+    padding: 3rem 0;
+    text-align: center;
+    background: linear-gradient(180deg, transparent 0%, rgba(26, 26, 26, 0.5) 100%);
+}
+
+.footer-text {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Map Page Styles */
+.map-container-section {
+    padding: 2rem 0;
+}
+
+.map-info {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.map-description {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.world-map {
+    background: var(--card-bg);
+    padding: 2rem;
+    border: 2px solid var(--accent-gold);
+    border-radius: 10px;
+    box-shadow: 0 0 30px var(--shadow-glow);
+    margin-bottom: 3rem;
+}
+
+.world-map svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.region {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.region:hover {
+    opacity: 1 !important;
+    filter: brightness(1.2);
+}
+
+.region-label {
+    fill: var(--text-gold);
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 600;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+.region-type {
+    fill: var(--text-secondary);
+    font-family: 'Crimson Text', serif;
+    font-size: 14px;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+.legend {
+    pointer-events: none;
+}
+
+.legend-title {
+    fill: var(--text-gold);
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+
+.legend-item {
+    fill: var(--text-primary);
+    font-family: 'Crimson Text', serif;
+    font-size: 14px;
+}
+
+/* Regions Detail */
+.regions-detail {
+    padding: 3rem 0;
+}
+
+.regions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.region-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.region-card:hover {
+    border-color: var(--accent-gold);
+    box-shadow: 0 5px 20px var(--shadow-glow);
+}
+
+.region-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.region-card-header h4 {
+    font-size: 1.4rem;
+    color: var(--text-gold);
+    margin: 0;
+}
+
+.danger-level {
+    padding: 0.3rem 0.8rem;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    font-family: 'Cinzel', serif;
+}
+
+.danger-level.low {
+    background: rgba(0, 139, 0, 0.3);
+    color: #00ff00;
+    border: 1px solid #00ff00;
+}
+
+.danger-level.medium {
+    background: rgba(255, 165, 0, 0.3);
+    color: #ffa500;
+    border: 1px solid #ffa500;
+}
+
+.danger-level.high {
+    background: rgba(139, 0, 0, 0.3);
+    color: #ff4444;
+    border: 1px solid #ff4444;
+}
+
+.region-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.region-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.95rem;
+}
+
+.region-stats strong {
+    color: var(--accent-gold);
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(180deg, transparent 0%, #1a1a1a 50%);
+    border-top: 2px solid var(--accent-gold);
+    padding: 2rem 0;
+    margin-top: 4rem;
+    text-align: center;
+}
+
+footer p {
+    color: var(--text-secondary);
+    margin: 0.5rem 0;
+}
+
+.footer-tagline {
+    font-style: italic;
+    color: var(--accent-gold);
+    font-family: 'Cinzel', serif;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .title-glow {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .logo h1 {
+        font-size: 1.3rem;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+
+    .features-grid,
+    .factions-grid,
+    .regions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .discord-button {
+        font-size: 1rem;
+        padding: 0.8rem 1.5rem;
+    }
+
+    .region-label {
+        font-size: 14px;
+    }
+
+    .region-type {
+        font-size: 11px;
+    }
+}
+
+/* Animations */
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 20px var(--shadow-glow);
+    }
+    50% {
+        text-shadow: 0 0 30px var(--shadow-glow), 0 0 40px var(--shadow-glow);
+    }
+}
+
+.title-glow {
+    animation: glow 3s ease-in-out infinite;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-gold);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-gold);
+}
