@@ -21,7 +21,8 @@ lore/
 ├── towns/          - Cities, villages, and settlements
 ├── religions/      - Faiths, churches, and belief systems
 ├── factions/       - Organizations, orders, and groups
-└── magic/          - Magic systems, spells, and arcane lore
+├── magic/          - Magic systems, spells, and arcane lore
+└── regions/        - Geographic areas and territories (⭐ linked from interactive map!)
 ```
 
 ## ✍️ Creating a Lore Entry
