@@ -150,6 +150,19 @@ async function loadAllLore() {
         return;
     }
 
+    // Check if loreConfig and categoryConfig are available
+    if (typeof loreConfig === 'undefined') {
+        console.error('loreConfig is not defined! Make sure lore-config.js is loaded before lore-loader.js');
+        loreContainer.innerHTML = '<div class="error-message"><p>Configuration not loaded. Please check console for errors.</p></div>';
+        return;
+    }
+
+    if (typeof categoryConfig === 'undefined') {
+        console.error('categoryConfig is not defined! Make sure lore-config.js is loaded before lore-loader.js');
+        loreContainer.innerHTML = '<div class="error-message"><p>Configuration not loaded. Please check console for errors.</p></div>';
+        return;
+    }
+
     // Show loading message
     loreContainer.innerHTML = '<div class="loading-message"><p>Loading the ancient texts...</p></div>';
 
